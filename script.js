@@ -8,60 +8,89 @@ function alphaNum(ch) {
   return true;
 }
 
-function estTelValide(tel) {
-  if (tel.length !== 8) {
-    return false;
+const btnMenu = document.getElementById("btnMenu");
+const navMenu = document.getElementById("navMenu");
+const formRes = document.getElementById("formRes");
+const msgRes = document.getElementById("msgRes");
+const eventRes = document.getElementById("eventRes");
+const blocAutreEvent = document.getElementById("blocAutreEvent");
+
+btnMenu.onclick = function () {
+  navMenu.classList.toggle("open");
+};
+
+eventRes.onchange = function () {
+  if (eventRes.value === "autre") {
+    blocAutreEvent.style.display = "block";
+  } else {
+    blocAutreEvent.style.display = "none";
+    document.getElementById("autreEventRes").value = "";
   }
-  for (let i = 0; i < tel.length; i++) {
-    if (!(tel[i] >= "0" && tel[i] <= "9")) {
-      return false;
+};
+
+const filtreBtns = document.querySelectorAll(".filtre-btn");
+const plats = document.querySelectorAll(".plat");
+
+for (let i = 0; i < filtreBtns.length; i++) {
+  filtreBtns[i].onclick = function () {
+    const type = filtreBtns[i].getAttribute("data-type");
+    for (let j = 0; j < plats.length; j++) {
+      if (type === "tous" || plats[j].getAttribute("data-type") === type) {
+        plats[j].style.display = "block";
+      } else {
+        plats[j].style.display = "none";
+      }
     }
-  }
-  return true;
+  };
 }
 
-const btnTheme = document.getElementById("btnTheme");
-const btnTop = document.getElementById("btnTop");
-const form = document.getElementById("formContact");
-const msg = document.getElementById("msg");
-
-btnTheme.onclick = function () {
-  document.body.classList.toggle("dark");
-
-  if (document.body.classList.contains("dark")) {
-    btnTheme.textContent = "Mode clair";
-  } else {
-    btnTheme.textContent = "Mode sombre";
-  }
-};
-
-btnTop.onclick = function () {
-  window.scrollTo({ top: 0, behavior: "smooth" });
-};
-
-form.onsubmit = function (event) {
+formRes.onsubmit = function (event) {
   event.preventDefault();
 
-  const nom = document.getElementById("nom").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const tel = document.getElementById("tel").value.trim();
-  const message = document.getElementById("message").value.trim();
+  const nom = document.getElementById("nomRes").value.trim();
+  const debut = document.getElementById("dateDebutRes").value;
+  const fin = document.getElementById("dateFinRes").value;
+  const personnes = Number(document.getElementById("persRes").value);
+  const choixEvent = eventRes.value;
+  const autreEvent = document.getElementById("autreEventRes").value.trim();
 
-  if (nom === "" || email === "" || tel === "" || message === "") {
-    msg.textContent = "Veuillez remplir tous les champs.";
+  if (nom === "" || debut === "" || fin === "") {
+    msgRes.textContent = "Remplissez le nom, le début et la fin.";
     return;
   }
 
   if (!alphaNum(nom)) {
-    msg.textContent = "Le nom doit contenir uniquement des lettres et des chiffres.";
+    msgRes.textContent = "Nom : lettres et chiffres uniquement (sans espace).";
     return;
   }
 
-  if (!estTelValide(tel)) {
-    msg.textContent = "Le téléphone doit contenir exactement 8 chiffres.";
+  if (fin <= debut) {
+    msgRes.textContent = "La fin doit être après le début.";
     return;
   }
 
-  msg.textContent = "Message envoyé !";
-  form.reset();
+  if (personnes < 1 || personnes > 20) {
+    msgRes.textContent = "Nombre de personnes entre 1 et 20.";
+    return;
+  }
+
+  let texteEvent = "Aucun événement";
+  if (choixEvent === "autre") {
+    if (autreEvent === "") {
+      msgRes.textContent = "Précisez l'événement.";
+      return;
+    }
+    if (!alphaNum(autreEvent)) {
+      msgRes.textContent = "Événement : lettres et chiffres uniquement.";
+      return;
+    }
+    texteEvent = autreEvent;
+  } else if (choixEvent !== "aucun") {
+    texteEvent = choixEvent;
+  }
+
+  msgRes.textContent ="Réservation chez Bou. pour " +nom +" (" +personnes +" pers.) du " +debut +" au " +fin +" - " +texteEvent;
+
+  formRes.reset();
+  blocAutreEvent.style.display = "none";
 };

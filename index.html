@@ -3,98 +3,119 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mon CV</title>
+  <title>Bou. - Sidi Bou Saïd</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body id="top">
-  <header>
-    <nav>
-      <a href="#presentation">Présentation</a>
-      <a href="#formation">Formation</a>
-      <a href="#experiences">Expériences</a>
-      <a href="#competences">Compétences</a>
-      <a href="#projets">Projets</a>
-      <a href="#contact">Contact</a>
-    </nav>
+<body>
+  <header class="topbar">
+    <a href="#accueil" class="logo">Bou.</a>
 
-    <div class="profil">
-      <img src="photo-github.jpg" alt="Photo de profil" width="90" height="90">
-      <div>
-        <h1>Khairallah Khamessi</h1>
-        <p>Étudiant 2eme Licence Business Computing — Présentation rapide en une ligne.</p>
-      </div>
-      <button type="button" id="btnTheme">Mode sombre</button>
-    </div>
+    <button type="button" id="btnMenu" class="hamburger" aria-label="Menu">☰</button>
+
+    <nav id="navMenu" class="nav">
+      <a href="#accueil">Accueil</a>
+      <a href="#carte">Carte</a>
+      <a href="#apropos">À propos</a>
+      <a href="#reservation">Réservation</a>
+    </nav>
   </header>
 
   <main>
-    <section id="presentation">
-      <h2>Présentation</h2>
-      <p>Je développe des sites web en HTML, CSS et JavaScript.</p>
+    <section id="accueil" class="hero">
+      <img src="bou4.jpg" alt="Façade Bou. à Sidi Bou Saïd" class="hero-img">
+      <div>
+        <h1>Bou. — Caffè e Tiramisù</h1>
+        <p>Sidi Bou Saïd • 4,8/5 (135 avis) • Ouvert 09:00 – 02:00</p>
+        <p>
+          <a href="https://maps.app.goo.gl/269MRA5SC7cCZxQ78" target="_blank" rel="noopener">Voir sur Google Maps</a>
+        </p>
+      </div>
     </section>
 
-    <section id="formation">
-      <h2>Formation</h2>
-      <p>Licence — ESEN La Manouba</p>
-    </section>
+    <section id="carte">
+      <h2>Carte Tiramisu</h2>
 
-    <section id="experiences">
-      <h2>Expériences / Stages</h2>
-      <p>Stage d'initiation en développement web.</p>
-    </section>
+      <div class="filtres">
+        <button type="button" class="filtre-btn" data-type="tous">Tous</button>
+        <button type="button" class="filtre-btn" data-type="classique">Classique</button>
+        <button type="button" class="filtre-btn" data-type="special">Spécialités</button>
+      </div>
 
-    <section id="competences">
-      <h2>Compétences</h2>
-      <ul class="liste">
-        <li>HTML5</li>
-        <li>CSS3</li>
-        <li>JavaScript</li>
-        <li>Langage C</li>
-        <li>Python</li>
-      </ul>
-    </section>
-
-    <section id="projets">
-      <h2>Projets</h2>
-      <div class="grid">
-        <article class="carte">
-          <h3>Mini-projet 1</h3>
-          <p>Site gestion de cabinet medical</p>
+      <div class="grid-plats">
+        <article class="plat" data-type="classique">
+          <img src="bou7.jpg" alt="Tiramisu Classique Bou.">
+          <h3>Tiramisu Classique</h3>
+          <p>Recette traditionnelle au café et mascarpone.</p>
+          <span class="prix">13 DT</span>
         </article>
-        <article class="carte">
-          <h3>Mini-projet 2</h3>
-          <p>Site vitrine.</p>
+
+        <article class="plat" data-type="classique">
+          <img src="bou2.jpg" alt="Tiramisu Nutella et Citron Bou.">
+          <h3>Tiramisu Nutella</h3>
+          <p>Boîte gourmande chocolat noisette (aussi en Citron).</p>
+          <span class="prix">13 DT</span>
         </article>
-        <article class="carte">
-          <h3>Mini-projet 3</h3>
-          <p>Analyse ventes python</p>
+
+        <article class="plat" data-type="special">
+          <img src="bou8.png" alt="Menu Tiramisu Pistachio et Surprise">
+          <h3>Pistachio &amp; Surprise</h3>
+          <p>Spécialités maison (aussi Fraise et Spéculoos).</p>
+          <span class="prix">15 DT</span>
         </article>
       </div>
     </section>
 
-    <section id="contact">
-      <h2>Contact</h2>
-      <form id="formContact">
-        <label for="nom">Nom</label>
-        <input id="nom" type="text" required>
+    <section id="apropos">
+      <h2>À propos</h2>
+      <p>Caffè e tiramisù à Sidi Bou Saïd (2 Rue De La Gare), ambiance bleue et jaune.</p>
+      <ul>
+        <li>Service sur place et à emporter</li>
+        <li>Petit déjeuner, brunch, café et dîner</li>
+        <li>Cartes bancaires acceptées (Visa)</li>
+      </ul>
+    </section>
 
-        <label for="email">Email</label>
-        <input id="email" type="email" required>
+    <section id="reservation">
+      <h2>Réservation</h2>
+      <form id="formRes">
+        <label for="nomRes">Nom</label>
+        <input id="nomRes" type="text" required>
 
-        <label for="tel">Téléphone</label>
-        <input id="tel" type="text" maxlength="8" required>
+        <label for="dateDebutRes">Début de réservation (date et heure)</label>
+        <input id="dateDebutRes" type="datetime-local" required>
 
-        <label for="message">Message</label>
-        <textarea id="message" rows="3" required></textarea>
+        <label for="dateFinRes">Fin de réservation (date et heure)</label>
+        <input id="dateFinRes" type="datetime-local" required>
 
-        <button type="submit">Envoyer</button>
-        <p id="msg"></p>
+        <label for="persRes">Nombre de personnes</label>
+        <input id="persRes" type="number" min="1" max="20" required>
+
+        <label for="eventRes">Événement spécial</label>
+        <select id="eventRes">
+          <option value="aucun">Aucun événement</option>
+          <option value="Anniversaire">Anniversaire</option>
+          <option value="Demande de mariage">Demande de mariage</option>
+          <option value="autre">Autre</option>
+        </select>
+
+        <div id="blocAutreEvent" style="display: none;">
+          <label for="autreEventRes">Précisez l'événement</label>
+          <input id="autreEventRes" type="text" placeholder="Ex. Réunion, diplôme...">
+        </div>
+
+        <button type="submit">Réserver</button>
+        <p id="msgRes"></p>
       </form>
     </section>
   </main>
 
   <footer>
-    <button type="button" id="btnTop">Retour en haut</button>
+    <p>Horaires : Tous les jours, 09:00 – 02:00</p>
+    <p>
+      Tél : +216 29 686 968 | 2 Rue De La Gare, Sidi Bou Saïd, Tunis |
+      <a href="https://maps.app.goo.gl/269MRA5SC7cCZxQ78" target="_blank" rel="noopener">Google Maps</a>
+    </p>
+    <p><a href="bou.html">Retour accueil TP</a></p>
   </footer>
 
   <script src="js/script.js"></script>
