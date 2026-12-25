@@ -3,18 +3,100 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TP Programmation Web</title>
+  <title>Mon CV</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <h1>Prénom Nom</h1>
-  <p>Filière : ESEN La Manouba — TP Programmation Web</p>
+<body id="top">
+  <header>
+    <nav>
+      <a href="#presentation">Présentation</a>
+      <a href="#formation">Formation</a>
+      <a href="#experiences">Expériences</a>
+      <a href="#competences">Compétences</a>
+      <a href="#projets">Projets</a>
+      <a href="#contact">Contact</a>
+    </nav>
 
-  <ul>
-    <li><a href="cv-portfolio/index.html">Projet 1 – CV / Portfolio</a></li>
-    <li><a href="restaurant/index.html">Projet 2 – Restaurant (Bou.)</a></li>
-    <li><a href="todo-list/index.html">Projet 3 – To-Do List</a></li>
-    <li><a href="convertisseur/index.html">Projet 4 – Convertisseur</a></li>
-    <li><a href="pierre-feuille-ciseaux/index.html">Projet 5 – Pierre-Feuille-Ciseaux</a></li>
-  </ul>
+    <div class="profil">
+      <img src="photo-github.jpg" alt="Photo de profil" width="90" height="90">
+      <div>
+        <h1>Khairallah Khamessi</h1>
+        <p>Étudiant 2eme Licence Business Computing — Présentation rapide en une ligne.</p>
+      </div>
+      <button type="button" id="btnTheme">Mode sombre</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="presentation">
+      <h2>Présentation</h2>
+      <p>Je développe des sites web en HTML, CSS et JavaScript.</p>
+    </section>
+
+    <section id="formation">
+      <h2>Formation</h2>
+      <p>Licence — ESEN La Manouba</p>
+    </section>
+
+    <section id="experiences">
+      <h2>Expériences / Stages</h2>
+      <p>Stage d'initiation en développement web.</p>
+    </section>
+
+    <section id="competences">
+      <h2>Compétences</h2>
+      <ul class="liste">
+        <li>HTML5</li>
+        <li>CSS3</li>
+        <li>JavaScript</li>
+        <li>Langage C</li>
+        <li>Python</li>
+      </ul>
+    </section>
+
+    <section id="projets">
+      <h2>Projets</h2>
+      <div class="grid">
+        <article class="carte">
+          <h3>Mini-projet 1</h3>
+          <p>Site gestion de cabinet medical</p>
+        </article>
+        <article class="carte">
+          <h3>Mini-projet 2</h3>
+          <p>Site vitrine.</p>
+        </article>
+        <article class="carte">
+          <h3>Mini-projet 3</h3>
+          <p>Analyse ventes python</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <form id="formContact">
+        <label for="nom">Nom</label>
+        <input id="nom" type="text" required>
+
+        <label for="email">Email</label>
+        <input id="email" type="email" required>
+
+        <label for="tel">Téléphone</label>
+        <input id="tel" type="text" maxlength="8" required>
+
+        <label for="message">Message</label>
+        <textarea id="message" rows="3" required></textarea>
+
+        <button type="submit">Envoyer</button>
+        <p id="msg"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <button type="button" id="btnTop">Retour en haut</button>
+  </footer>
+
+  <script src="js/script.js"></script>
 </body>
 </html>
