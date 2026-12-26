@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>To-Do List</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="box">
+    <h1>To-Do List</h1>
+
+    <form id="formTache">
+      <input id="texteTache" type="text" placeholder="Ajouter une tâche...">
+      <button type="submit">Ajouter</button>
+    </form>
+
+    <p id="compteur">0 tâche restante</p>
+
+    <div class="filtres">
+      <button type="button" onclick="changerFiltre('toutes')">Toutes</button>
+      <button type="button" onclick="changerFiltre('actives')">Actives</button>
+      <button type="button" onclick="changerFiltre('terminees')">Terminées</button>
+    </div>
+
+    <ul id="liste"></ul>
+
+    <p><a href="index.html">Retour accueil TP</a></p>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

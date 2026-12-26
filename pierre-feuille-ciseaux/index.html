@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Pierre - Feuille - Ciseaux</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="box">
+    <h1>Pierre - Feuille - Ciseaux</h1>
+
+    <div class="scores">
+      <p>Joueur : <span id="scoreJoueur">0</span></p>
+      <p>Ordinateur : <span id="scoreOrdi">0</span></p>
+    </div>
+
+    <div class="choix">
+      <button type="button" onclick="jouer('pierre')">Pierre</button>
+      <button type="button" onclick="jouer('feuille')">Feuille</button>
+      <button type="button" onclick="jouer('ciseaux')">Ciseaux</button>
+    </div>
+
+    <p id="detailChoix">Choisissez une option pour commencer.</p>
+    <p id="resultat">Résultat : -</p>
+
+    <button type="button" id="btnReset" onclick="reinitialiser()">Rejouer / Réinitialiser</button>
+
+    <h2>Historique des manches</h2>
+    <ul id="historique"></ul>
+
+    <p><a href="index.html">Retour accueil TP</a></p>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
